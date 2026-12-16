@@ -41,7 +41,7 @@
                 </p>
             </div>
 
-            <form class="add-task-form" action="#" method="post" aria-label="Add a task">
+            <form class="add-task-form" id="add-task-form" aria-label="Add a task">
                 <label class="visually-hidden" for="task-title">Task title</label>
                 <input
                     id="task-title"
@@ -49,6 +49,7 @@
                     type="text"
                     placeholder="What needs to get done?"
                     autocomplete="off"
+                    required
                 >
 
                 <label class="visually-hidden" for="task-priority">Task priority</label>
@@ -71,117 +72,47 @@
                     <p class="eyebrow">Sprint board</p>
                     <h2 id="board-title">Current workflow</h2>
                 </div>
-                <p class="board-status"><span aria-hidden="true"></span>6 active tasks</p>
+                <p class="board-status">
+                    <span aria-hidden="true"></span>
+                    <span id="active-task-count">6 active tasks</span>
+                </p>
             </div>
 
-            <div class="kanban-board">
-                <section class="kanban-column todo-column" aria-labelledby="todo-heading">
+            <div class="kanban-board" id="kanban-board">
+
+                <section class="kanban-column todo-column" data-status="todo" aria-labelledby="todo-heading">
                     <header class="column-header">
                         <div class="column-title">
                             <span class="column-icon" aria-hidden="true"></span>
                             <h3 id="todo-heading">To Do</h3>
                         </div>
-                        <span class="task-count" aria-label="2 tasks">2</span>
+                        <span class="task-count" id="todo-count">2</span>
                     </header>
-
-                    <div class="task-list">
-                        <article class="task-card">
-                            <div class="task-card-top">
-                                <span class="priority priority-high">High</span>
-                                <span class="task-menu" aria-hidden="true">•••</span>
-                            </div>
-                            <h4>Finalize homepage wireframes</h4>
-                            <p class="due-date">
-                                <span aria-hidden="true">◷</span>
-                                Due <time datetime="2026-12-18">Dec 18</time>
-                            </p>
-                        </article>
-
-                        <article class="task-card">
-                            <div class="task-card-top">
-                                <span class="priority priority-low">Low</span>
-                                <span class="task-menu" aria-hidden="true">•••</span>
-                            </div>
-                            <h4>Update team onboarding guide</h4>
-                            <p class="due-date">
-                                <span aria-hidden="true">◷</span>
-                                Due <time datetime="2026-12-22">Dec 22</time>
-                            </p>
-                        </article>
-                    </div>
+                    <div class="task-list" id="todo-list"></div>
                 </section>
 
-                <section class="kanban-column progress-column" aria-labelledby="progress-heading">
+                <section class="kanban-column progress-column" data-status="doing" aria-labelledby="progress-heading">
                     <header class="column-header">
                         <div class="column-title">
                             <span class="column-icon" aria-hidden="true"></span>
                             <h3 id="progress-heading">In Progress</h3>
                         </div>
-                        <span class="task-count" aria-label="2 tasks">2</span>
+                        <span class="task-count" id="doing-count">2</span>
                     </header>
-
-                    <div class="task-list">
-                        <article class="task-card">
-                            <div class="task-card-top">
-                                <span class="priority priority-medium">Medium</span>
-                                <span class="task-menu" aria-hidden="true">•••</span>
-                            </div>
-                            <h4>Build reusable dashboard cards</h4>
-                            <p class="due-date">
-                                <span aria-hidden="true">◷</span>
-                                Due <time datetime="2026-12-16">Dec 16</time>
-                            </p>
-                        </article>
-
-                        <article class="task-card">
-                            <div class="task-card-top">
-                                <span class="priority priority-high">High</span>
-                                <span class="task-menu" aria-hidden="true">•••</span>
-                            </div>
-                            <h4>Review API integration plan</h4>
-                            <p class="due-date">
-                                <span aria-hidden="true">◷</span>
-                                Due <time datetime="2026-12-17">Dec 17</time>
-                            </p>
-                        </article>
-                    </div>
+                    <div class="task-list" id="doing-list"></div>
                 </section>
 
-                <section class="kanban-column done-column" aria-labelledby="done-heading">
+                <section class="kanban-column done-column" data-status="done" aria-labelledby="done-heading">
                     <header class="column-header">
                         <div class="column-title">
                             <span class="column-icon" aria-hidden="true"></span>
                             <h3 id="done-heading">Done</h3>
                         </div>
-                        <span class="task-count" aria-label="2 tasks">2</span>
+                        <span class="task-count" id="done-count">2</span>
                     </header>
-
-                    <div class="task-list">
-                        <article class="task-card">
-                            <div class="task-card-top">
-                                <span class="priority priority-low">Low</span>
-                                <span class="task-menu" aria-hidden="true">•••</span>
-                            </div>
-                            <h4>Define project colour palette</h4>
-                            <p class="due-date">
-                                <span aria-hidden="true">◷</span>
-                                Completed <time datetime="2026-12-12">Dec 12</time>
-                            </p>
-                        </article>
-
-                        <article class="task-card">
-                            <div class="task-card-top">
-                                <span class="priority priority-medium">Medium</span>
-                                <span class="task-menu" aria-hidden="true">•••</span>
-                            </div>
-                            <h4>Create sprint backlog</h4>
-                            <p class="due-date">
-                                <span aria-hidden="true">◷</span>
-                                Completed <time datetime="2026-12-14">Dec 14</time>
-                            </p>
-                        </article>
-                    </div>
+                    <div class="task-list" id="done-list"></div>
                 </section>
+
             </div>
         </section>
     </main>
