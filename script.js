@@ -1,10 +1,10 @@
-// TaskFlow - Week 2 JavaScript
+// TaskFlow - Week 3 JavaScript
 
 // Status order
 const statuses = ['todo', 'doing', 'done'];
 
-// Initial tasks
-let tasks = [
+// Default tasks
+const defaultTasks = [
     { id: 1, title: 'Finalize homepage wireframes', priority: 'high', status: 'todo' },
     { id: 2, title: 'Update team onboarding guide', priority: 'low', status: 'todo' },
     { id: 3, title: 'Build reusable dashboard cards', priority: 'medium', status: 'doing' },
@@ -13,25 +13,84 @@ let tasks = [
     { id: 6, title: 'Create sprint backlog', priority: 'medium', status: 'done' }
 ];
 
+// Load tasks from localStorage
+let tasks;
+let taskLoadMessage = '';
+
+try {
+    const savedTasks = localStorage.getItem('taskflowTasks');
+    if (savedTasks) {
+        const parsedTasks = JSON.parse(savedTasks);
+        if (Array.isArray(parsedTasks)) {
+            tasks = parsedTasks;
+        } else {
+            tasks = defaultTasks;
+            taskLoadMessage = 'Saved tasks were invalid. Starter tasks have been loaded.';
+        }
+    } else {
+        tasks = defaultTasks;
+    }
+} catch (error) {
+    tasks = defaultTasks;
+    taskLoadMessage = 'Saved tasks could not be loaded. Starter tasks have been loaded.';
+}
+
+// Save tasks
+function saveTasks() {
+    try {
+        localStorage.setItem('taskflowTasks', JSON.stringify(tasks));
+        if (taskMessage) {
+            taskMessage.textContent = '';
+        }
+        return true;
+    } catch (error) {
+        console.error('Unable to save tasks:', error);
+        if (taskMessage) {
+            taskMessage.textContent =
+                'Tasks could not be saved in this browser. Check storage settings and try again.';
+        }
+        return false;
+    }
+}
+
 // HTML elements
 const form = document.getElementById('add-task-form');
 const titleInput = document.getElementById('task-title');
 const priorityInput = document.getElementById('task-priority');
 const board = document.getElementById('kanban-board');
 
-// Render the board
+// Search and import elements
+const searchInput = document.getElementById('task-search');
+const importButton = document.getElementById('import-tasks');
+const importMessage = document.getElementById('import-message');
+const taskMessage = document.getElementById('task-message');
+
+if (taskLoadMessage && taskMessage) {
+    taskMessage.textContent = taskLoadMessage;
+}
+
+// Render board
 function render() {
     statuses.forEach(status => {
         document.getElementById(`${status}-list`).innerHTML = '';
     });
 
-    tasks.forEach(task => {
+    const searchText = searchInput
+        ? searchInput.value.toLowerCase().trim()
+        : '';
+
+    const visibleTasks = tasks.filter(task =>
+        task.title.toLowerCase().includes(searchText)
+    );
+
+    visibleTasks.forEach(task => {
         const card = document.createElement('article');
         card.className = 'task-card';
 
         const priority = document.createElement('span');
         priority.className = `priority priority-${task.priority}`;
-        priority.textContent = task.priority.charAt(0).toUpperCase() + task.priority.slice(1);
+        priority.textContent =
+            task.priority.charAt(0).toUpperCase() + task.priority.slice(1);
 
         const top = document.createElement('div');
         top.className = 'task-card-top';
@@ -73,18 +132,26 @@ function render() {
         deleteButton.textContent = 'Delete';
         deleteButton.dataset.action = 'delete';
         deleteButton.dataset.id = task.id;
+
         actions.appendChild(deleteButton);
 
         card.append(top, heading, actions);
 
-        document.getElementById(`${task.status}-list`).appendChild(card);
+        const list = document.getElementById(`${task.status}-list`);
+
+        if (list) {
+            list.appendChild(card);
+        }
     });
 
     // Update column counts
     statuses.forEach(status => {
         const count = tasks.filter(task => task.status === status).length;
+
         document.getElementById(`${status}-count`).textContent = count;
-        document.getElementById(`${status}-count`).setAttribute('aria-label', `${count} tasks`);
+
+        document.getElementById(`${status}-count`)
+            .setAttribute('aria-label', `${count} tasks`);
     });
 
     // Update total task count
@@ -92,7 +159,7 @@ function render() {
         `${tasks.length} active tasks`;
 }
 
-// Add a new task
+// Add new task
 form.addEventListener('submit', function(event) {
     event.preventDefault();
 
@@ -112,11 +179,12 @@ form.addEventListener('submit', function(event) {
 
     tasks.push(newTask);
 
+    saveTasks();
     form.reset();
     render();
 });
 
-// Handle board button clicks using event delegation
+// Handle board buttons
 board.addEventListener('click', function(event) {
     const button = event.target.closest('button[data-action]');
 
@@ -151,8 +219,72 @@ board.addEventListener('click', function(event) {
         }
     }
 
+    saveTasks();
     render();
 });
+
+// Import sample tasks from API
+if (importButton) {
+    importButton.addEventListener('click', async function() {
+        importButton.disabled = true;
+        importButton.textContent = 'Importing...';
+
+        if (importMessage) {
+            importMessage.textContent = 'Loading sample tasks...';
+        }
+
+        try {
+            const response = await fetch(
+                'https://jsonplaceholder.typicode.com/todos?_limit=5'
+            );
+
+            if (!response.ok) {
+                throw new Error('Failed to fetch sample tasks.');
+            }
+
+            const data = await response.json();
+            if (!Array.isArray(data) || data.length !== 5 ||
+                data.some(item => !item || typeof item.title !== 'string' ||
+                    typeof item.completed !== 'boolean')) {
+                throw new Error('The sample task response did not contain five valid tasks.');
+            }
+
+            const importedTasks = data.map(item => ({
+                id: Date.now() + item.id,
+                title: item.title,
+                priority: 'medium',
+                status: item.completed ? 'done' : 'todo'
+            }));
+
+            tasks.push(...importedTasks);
+
+            saveTasks();
+            render();
+
+            if (importMessage) {
+                importMessage.textContent =
+                    `Successfully imported ${importedTasks.length} sample tasks!`;
+            }
+
+        } catch (error) {
+            console.error('Import error:', error);
+
+            if (importMessage) {
+                importMessage.textContent =
+                    'Unable to import tasks. Please check your internet connection and try again.';
+            }
+
+        } finally {
+            importButton.disabled = false;
+            importButton.textContent = 'Import Sample Tasks';
+        }
+    });
+}
+
+// Live search
+if (searchInput) {
+    searchInput.addEventListener('input', render);
+}
 
 // Display initial tasks
 render();

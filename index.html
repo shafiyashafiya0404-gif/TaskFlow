@@ -1,122 +1,189 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TaskFlow collaborative sprint and Kanban workspace">
-    <title>TaskFlow | Kanban Workspace</title>
+
+    <title>TaskFlow | Project Management Dashboard</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <header class="app-header">
-        <div class="header-container">
-            <a class="brand" href="#" aria-label="TaskFlow home">
-                <span class="brand-mark" aria-hidden="true">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </span>
-                <span>TaskFlow</span>
-            </a>
 
-            <nav class="main-nav" aria-label="Main navigation">
-                <a class="nav-link active" href="#board" aria-current="page">Board</a>
-                <a class="nav-link" href="#overview">Overview</a>
-            </nav>
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
 
-            <div class="workspace-badge" aria-label="Current workspace">
-                <span class="workspace-dot" aria-hidden="true"></span>
-                Product Sprint
-            </div>
+        <div class="logo">
+            <h1>TaskFlow<span>.</span></h1>
+            <p>Collaborative Sprint Workspace</p>
         </div>
+
+        <nav>
+            <a href="#" class="active">Board</a>
+            <a href="#">My Tasks</a>
+            <a href="#">Projects</a>
+        </nav>
+
+        <div class="user-profile">
+            <div class="avatar">S</div>
+            <span>Shafiya</span>
+        </div>
+
     </header>
 
-    <main>
-        <section class="hero" id="overview" aria-labelledby="page-title">
-            <div class="hero-copy">
-                <p class="eyebrow">Collaborative sprint workspace</p>
-                <h1 id="page-title">Plan clearly. Ship confidently.</h1>
-                <p class="hero-description">
-                    Keep your team aligned, priorities visible, and every task moving forward.
-                </p>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <div>
+                <p class="welcome-label">WORKSPACE OVERVIEW</p>
+                <h2>Welcome back, Shafiya! 👋</h2>
+                <p>Organize your work and keep your projects moving.</p>
             </div>
 
-            <form class="add-task-form" id="add-task-form" aria-label="Add a task">
-                <label class="visually-hidden" for="task-title">Task title</label>
+            <div class="task-summary">
+                <span id="active-task-count">0 active tasks</span>
+            </div>
+
+        </section>
+
+
+        <!-- Add Task Section -->
+        <section class="add-task-section">
+
+            <h3>Create a New Task</h3>
+
+            <form id="add-task-form">
+
                 <input
-                    id="task-title"
-                    name="task-title"
                     type="text"
-                    placeholder="What needs to get done?"
-                    autocomplete="off"
+                    id="task-title"
+                    placeholder="Enter your task title..."
                     required
                 >
 
-                <label class="visually-hidden" for="task-priority">Task priority</label>
-                <select id="task-priority" name="task-priority">
-                    <option value="low">Low priority</option>
-                    <option value="medium" selected>Medium priority</option>
-                    <option value="high">High priority</option>
+                <select id="task-priority">
+                    <option value="low">Low Priority</option>
+                    <option value="medium" selected>Medium Priority</option>
+                    <option value="high">High Priority</option>
                 </select>
 
-                <button class="add-task-button" type="submit">
-                    <span aria-hidden="true">+</span>
-                    Add Task
+                <button type="submit" class="add-button">
+                    + Add Task
                 </button>
+
             </form>
+
+            <p id="task-message" aria-live="polite"></p>
+
         </section>
 
-        <section class="board-section" id="board" aria-labelledby="board-title">
-            <div class="board-heading">
-                <div>
-                    <p class="eyebrow">Sprint board</p>
-                    <h2 id="board-title">Current workflow</h2>
-                </div>
-                <p class="board-status">
-                    <span aria-hidden="true"></span>
-                    <span id="active-task-count">6 active tasks</span>
-                </p>
+
+        <!-- Week 3 Search and Import Tools -->
+        <section class="week3-tools">
+
+            <div class="search-box">
+                <input
+                    type="search"
+                    id="task-search"
+                    placeholder="🔍 Search tasks by title..."
+                    aria-label="Search tasks"
+                >
             </div>
+
+            <button type="button" id="import-tasks" class="import-button">
+                Import Sample Tasks
+            </button>
+
+            <p id="import-message" aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- Kanban Board -->
+        <section class="board-section">
+
+            <div class="board-heading">
+                <h3>My Kanban Board</h3>
+                <p>Manage your tasks across different stages.</p>
+            </div>
+
 
             <div class="kanban-board" id="kanban-board">
 
-                <section class="kanban-column todo-column" data-status="todo" aria-labelledby="todo-heading">
-                    <header class="column-header">
-                        <div class="column-title">
-                            <span class="column-icon" aria-hidden="true"></span>
-                            <h3 id="todo-heading">To Do</h3>
+
+                <!-- To Do Column -->
+                <div class="kanban-column">
+
+                    <div class="column-header">
+                        <div>
+                            <span class="column-indicator todo-indicator"></span>
+                            <h3>To Do</h3>
                         </div>
-                        <span class="task-count" id="todo-count">2</span>
-                    </header>
+
+                        <span id="todo-count" class="task-count">0</span>
+                    </div>
+
                     <div class="task-list" id="todo-list"></div>
-                </section>
 
-                <section class="kanban-column progress-column" data-status="doing" aria-labelledby="progress-heading">
-                    <header class="column-header">
-                        <div class="column-title">
-                            <span class="column-icon" aria-hidden="true"></span>
-                            <h3 id="progress-heading">In Progress</h3>
+                </div>
+
+
+                <!-- In Progress Column -->
+                <div class="kanban-column">
+
+                    <div class="column-header">
+                        <div>
+                            <span class="column-indicator doing-indicator"></span>
+                            <h3>In Progress</h3>
                         </div>
-                        <span class="task-count" id="doing-count">2</span>
-                    </header>
+
+                        <span id="doing-count" class="task-count">0</span>
+                    </div>
+
                     <div class="task-list" id="doing-list"></div>
-                </section>
 
-                <section class="kanban-column done-column" data-status="done" aria-labelledby="done-heading">
-                    <header class="column-header">
-                        <div class="column-title">
-                            <span class="column-icon" aria-hidden="true"></span>
-                            <h3 id="done-heading">Done</h3>
+                </div>
+
+
+                <!-- Done Column -->
+                <div class="kanban-column">
+
+                    <div class="column-header">
+                        <div>
+                            <span class="column-indicator done-indicator"></span>
+                            <h3>Done</h3>
                         </div>
-                        <span class="task-count" id="done-count">2</span>
-                    </header>
+
+                        <span id="done-count" class="task-count">0</span>
+                    </div>
+
                     <div class="task-list" id="done-list"></div>
-                </section>
+
+                </div>
 
             </div>
+
         </section>
+
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>TaskFlow © 2026 | Built with HTML, CSS and JavaScript</p>
+            <p>Organize Better. Work Smarter. 🚀</p>
+        </footer>
+
     </main>
 
+
+    <!-- JavaScript -->
     <script src="script.js"></script>
+
 </body>
+
 </html>
