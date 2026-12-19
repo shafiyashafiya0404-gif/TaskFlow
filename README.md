@@ -1,43 +1,68 @@
 # TaskFlow
 
-TaskFlow is a professional collaborative sprint and Kanban workspace designed to help teams organize work and clearly visualize task progress.
+TaskFlow is a lightweight Kanban task management application for organizing work across To Do, In Progress, and Done. It runs in a modern browser without a build step or framework.
 
-## Technologies Used
+## Technologies
 
 - HTML5
-- CSS3
-- JavaScript (Vanilla JavaScript)
-- Git and GitHub
+- CSS3 (Grid, Flexbox, responsive media queries)
+- Vanilla JavaScript and the HTML Drag and Drop API
+- Browser LocalStorage
+- GitHub Pages (deployment target)
 
-## Week 1 Features
+## Features
 
-- Professional responsive dashboard header and navigation
-- Add Task form with task title input, priority dropdown, and Add Task button
-- Three Kanban columns: To Do, In Progress, and Done
-- Six sample task cards distributed across the columns
-- Reusable task card and priority label styles
-- Distinct Low, Medium, and High priority colours
-- Responsive layout that stacks columns vertically below 700px
-- CSS variables, Flexbox, Grid, semantic HTML, and accessible labels
+### Week 1
 
-## Week 2 Features
+- Responsive dashboard and three-column Kanban board
+- Create-task form with Low, Medium, and High priorities
+- Starter tasks and distinct priority styling
 
-- Add new tasks dynamically using JavaScript
-- Store tasks as an array of objects
-- Move tasks between To Do, In Progress, and Done columns
-- Move tasks both forward and backward across columns
-- Delete tasks with a confirmation message
-- Dynamically render task cards
-- Automatically update task counts in each column
-- Update the total task count
-- Use event delegation to handle task actions
-- Validate task titles before adding them
+### Week 2
 
-## Run Locally
+- Create, move, and delete tasks
+- Move Left and Move Right controls with delete confirmation
+- Dynamic column and active task counts
+- Task title validation
 
-1. Clone or download this project.
-2. Open the project folder.
-3. Open `index.html` in a modern web browser.
-4. Start adding, moving, and deleting tasks.
+### Week 3
 
-No build step, framework, or external library is required.
+- Save tasks in LocalStorage and restore them on reload
+- Search tasks by title
+- Import five sample tasks from the JSONPlaceholder API
+
+### Week 4
+
+- Drag task cards between all three Kanban columns
+- Visual feedback for the card being dragged and the target column
+- Keyboard-accessible Move Left, Move Right, and Delete controls
+- Visible keyboard focus indicators
+- Responsive layout for desktop, tablet, and mobile
+
+## Run locally
+
+1. Clone or download this repository.
+2. Open `index.html` in a modern web browser.
+3. Use the board to add, search, import, move, and delete tasks.
+
+The sample-task import requires an internet connection. Other core features run locally, and tasks are stored in the browser's LocalStorage.
+
+## Screenshot
+
+_Screenshot placeholder — add a current application screenshot here._
+
+## Deployment
+
+Live site: _Not deployed yet. A URL will be added after GitHub Pages deployment is verified._
+
+To prepare GitHub Pages:
+
+1. In the repository's **Settings → Pages**, choose **Deploy from a branch**.
+2. Select the `main` branch and the repository root (`/`) as the source.
+3. Save, wait for the Pages deployment to finish, and verify the published site before adding its URL above.
+
+The project uses relative asset paths and does not require a build step, so it can be served directly from the repository root.
+
+## Repository
+
+[TaskFlow on GitHub](https://github.com/shafiyashafiya0404-gif/TaskFlow)

@@ -86,6 +86,9 @@ function render() {
     visibleTasks.forEach(task => {
         const card = document.createElement('article');
         card.className = 'task-card';
+        card.draggable = true;
+        card.dataset.id = String(task.id);
+        card.setAttribute('aria-label', `Task: ${task.title}. Drag to change status.`);
 
         const priority = document.createElement('span');
         priority.className = `priority priority-${task.priority}`;
@@ -114,7 +117,8 @@ function render() {
             leftButton.type = 'button';
             leftButton.textContent = '← Move Left';
             leftButton.dataset.action = 'left';
-            leftButton.dataset.id = task.id;
+            leftButton.dataset.id = String(task.id);
+            leftButton.setAttribute('aria-label', `Move "${task.title}" to the previous status`);
             actions.appendChild(leftButton);
         }
 
@@ -123,7 +127,8 @@ function render() {
             rightButton.type = 'button';
             rightButton.textContent = 'Move Right →';
             rightButton.dataset.action = 'right';
-            rightButton.dataset.id = task.id;
+            rightButton.dataset.id = String(task.id);
+            rightButton.setAttribute('aria-label', `Move "${task.title}" to the next status`);
             actions.appendChild(rightButton);
         }
 
@@ -131,7 +136,8 @@ function render() {
         deleteButton.type = 'button';
         deleteButton.textContent = 'Delete';
         deleteButton.dataset.action = 'delete';
-        deleteButton.dataset.id = task.id;
+        deleteButton.dataset.id = String(task.id);
+        deleteButton.setAttribute('aria-label', `Delete "${task.title}"`);
 
         actions.appendChild(deleteButton);
 
@@ -157,6 +163,17 @@ function render() {
     // Update total task count
     document.getElementById('active-task-count').textContent =
         `${tasks.length} active tasks`;
+}
+
+function findTaskById(id) {
+    if (typeof id !== 'string' || id.trim() === '') {
+        return undefined;
+    }
+
+    return tasks.find(task =>
+        task && task.id !== undefined && task.id !== null &&
+        String(task.id) === id
+    );
 }
 
 // Add new task
@@ -192,10 +209,10 @@ board.addEventListener('click', function(event) {
         return;
     }
 
-    const taskId = Number(button.dataset.id);
+    const taskId = button.dataset.id;
     const action = button.dataset.action;
 
-    const task = tasks.find(task => task.id === taskId);
+    const task = findTaskById(taskId);
 
     if (!task) {
         return;
@@ -203,7 +220,7 @@ board.addEventListener('click', function(event) {
 
     if (action === 'delete') {
         if (confirm('Are you sure you want to delete this task?')) {
-            tasks = tasks.filter(task => task.id !== taskId);
+            tasks = tasks.filter(item => item !== task);
         }
     }
 
@@ -222,6 +239,84 @@ board.addEventListener('click', function(event) {
     saveTasks();
     render();
 });
+
+function getDropColumn(target) {
+    if (!(target instanceof Element)) {
+        return null;
+    }
+
+    return target.closest('.kanban-column[data-status]');
+}
+
+function clearDragFeedback() {
+    board.querySelectorAll('.kanban-column.drag-over, .task-card.is-dragging')
+        .forEach(element => {
+            element.classList.remove('drag-over', 'is-dragging');
+        });
+}
+
+// Drag-and-drop is delegated so it continues to work after each board render.
+board.addEventListener('dragstart', function(event) {
+    const card = event.target.closest('.task-card[draggable="true"]');
+
+    if (!card || !board.contains(card) || !findTaskById(card.dataset.id)) {
+        event.preventDefault();
+        return;
+    }
+
+    event.dataTransfer.setData('text/plain', card.dataset.id);
+    event.dataTransfer.effectAllowed = 'move';
+    card.classList.add('is-dragging');
+});
+
+board.addEventListener('dragover', function(event) {
+    const column = getDropColumn(event.target);
+
+    if (column) {
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'move';
+    }
+});
+
+board.addEventListener('dragenter', function(event) {
+    const column = getDropColumn(event.target);
+
+    if (column) {
+        event.preventDefault();
+        column.classList.add('drag-over');
+    }
+});
+
+board.addEventListener('dragleave', function(event) {
+    const column = getDropColumn(event.target);
+
+    if (column && (!event.relatedTarget || !column.contains(event.relatedTarget))) {
+        column.classList.remove('drag-over');
+    }
+});
+
+board.addEventListener('drop', function(event) {
+    const column = getDropColumn(event.target);
+
+    if (!column) {
+        return;
+    }
+
+    event.preventDefault();
+    const task = findTaskById(event.dataTransfer.getData('text/plain'));
+    const newStatus = column.dataset.status;
+    clearDragFeedback();
+
+    if (!task || !statuses.includes(newStatus) || task.status === newStatus) {
+        return;
+    }
+
+    task.status = newStatus;
+    saveTasks();
+    render();
+});
+
+board.addEventListener('dragend', clearDragFeedback);
 
 // Import sample tasks from API
 if (importButton) {

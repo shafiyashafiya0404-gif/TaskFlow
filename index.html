@@ -20,7 +20,7 @@
             <p>Collaborative Sprint Workspace</p>
         </div>
 
-        <nav>
+        <nav aria-label="Main navigation">
             <a href="#" class="active">Board</a>
             <a href="#">My Tasks</a>
             <a href="#">Projects</a>
@@ -96,7 +96,7 @@
                 >
             </div>
 
-            <button type="button" id="import-tasks" class="import-button">
+            <button type="button" id="import-tasks" class="import-button" aria-label="Import five sample tasks">
                 Import Sample Tasks
             </button>
 
@@ -114,11 +114,11 @@
             </div>
 
 
-            <div class="kanban-board" id="kanban-board">
+            <div class="kanban-board" id="kanban-board" aria-label="Kanban board">
 
 
                 <!-- To Do Column -->
-                <div class="kanban-column">
+                <div class="kanban-column" data-status="todo">
 
                     <div class="column-header">
                         <div>
@@ -135,7 +135,7 @@
 
 
                 <!-- In Progress Column -->
-                <div class="kanban-column">
+                <div class="kanban-column" data-status="doing">
 
                     <div class="column-header">
                         <div>
@@ -152,7 +152,7 @@
 
 
                 <!-- Done Column -->
-                <div class="kanban-column">
+                <div class="kanban-column" data-status="done">
 
                     <div class="column-header">
                         <div>
